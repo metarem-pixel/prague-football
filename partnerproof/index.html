@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PartnerProof – der Partnerreport für Vereine</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="PartnerProof erstellt Sportvereinen jeden Monat automatisch einen Partnerreport für ihre Sponsoren. Jetzt für die Pilotphase eintragen.">
+<meta name="claude:search" content="Entwurf einer deutschsprachigen Landingpage für PartnerProof, einen Dienst, der Sportvereinen monatlich automatisch einen Report für ihre Sponsoren erstellt. Besucher lesen das Angebot, sehen eine Beispielvorschau des Reports und tragen sich über ein Interessenformular für die Pilotphase ein. Dunkelgrünes Stadion-Layout mit gelbem Akzent.">
+<style>
+/* VOICE: nüchtern, kompetent, aus der Vereinswelt – kein Agentur-Sprech
+   IDEA: der Monatsbericht selbst, wie ein Blatt aus dem Stadionheft
+   PICTURE: eine Report-Seite mit Sichtbarkeitsbalken je Partner
+   COLOUR and TYPE: Rasengrün tief, Weiß, Kartengelb; Systemschriften (keine externen Fonts)
+   LAYOUT: grünes Band mit Report, dann Problem, Ablauf, Preis, Formular */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08130d);--ink:light-dark(#0d1a12,#eef3ef);--mut:light-dark(#4a5a50,#a8b8ad);--pitch:#0b3d24;--pitch2:#0f4f2f;--card:#ffd400;--line:light-dark(#dfe6e1,#1f3328);--paper:light-dark(#ffffff,#0f1d15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:"Roboto Condensed","Arial Narrow",Arial,sans-serif,"Roboto Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.2vw,56px);font-weight:800}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin-bottom:18px}
+h3{font-size:22px;font-weight:600;margin-bottom:6px}
+p{margin:0 0 12px;max-width:66ch}
+.draft{background:var(--card);color:#111;font-size:14px;text-align:center;padding:8px 16px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-family:"Roboto Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;font-size:26px;letter-spacing:.01em;color:#fff;text-decoration:none}
+.logo b{color:var(--card)}
+.btn{display:inline-block;background:var(--card);color:#111;font-weight:600;padding:13px 22px;border-radius:6px;text-decoration:none;border:0;font:600 16px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;cursor:pointer;min-height:44px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--card);outline-offset:2px}
+.hero{background:var(--pitch);color:#fff;background-image:repeating-linear-gradient(90deg,var(--pitch) 0 90px,var(--pitch2) 90px 180px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:36px}
+.hero p{color:#d5e4da;font-size:18px}
+.sheet{background:#fff;color:#0d1a12;border-radius:4px;padding:22px 22px 18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.06);transform:rotate(-1.2deg)}
+.sh-top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid #0d1a12;padding-bottom:8px;margin-bottom:12px;gap:10px;flex-wrap:wrap}
+.sh-top strong{font-family:"Roboto Condensed","Arial Narrow",Arial,sans-serif;font-size:22px}
+.sh-top span{font-size:13px;color:#4a5a50}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.kpi{border:1px solid #dfe6e1;border-radius:4px;padding:8px 10px}
+.kpi b{display:block;font-family:"Roboto Condensed","Arial Narrow",Arial,sans-serif;font-size:clamp(22px,2.6vw,30px);white-space:nowrap}
+.kpi small{font-size:13px;color:#4a5a50}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bar{height:12px;background:#eef2ef;border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pitch2)}
+.row em{font-style:normal;text-align:right;white-space:nowrap}
+.note{font-size:13px;color:#4a5a50;margin-top:10px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.cols div{border-top:3px solid var(--ink);padding-top:14px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:18px}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pitch);color:#fff;font:800 18px "Roboto Condensed","Arial Narrow",Arial,sans-serif;margin-bottom:10px}
+.alt{background:light-dark(#f3f6f4,#0c1a12)}
+.price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.plan{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:22px}
+.plan b{font:800 34px "Roboto Condensed","Arial Narrow",Arial,sans-serif;display:block;white-space:nowrap}
+.plan.hl{border:2px solid var(--pitch2)}
+ul.c{padding-left:18px;margin:8px 0 0}
+form{max-width:640px;display:grid;gap:14px}
+label{font-weight:600;display:block;margin-bottom:4px}
+input,select,textarea{width:100%;font:16px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:11px 12px;border:1px solid light-dark(#b9c6bd,#33493c);border-radius:6px;background:var(--paper);color:var(--ink);min-height:44px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+fieldset{border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+legend{font-weight:600;padding:0 4px}
+.radio{display:flex;flex-wrap:wrap;gap:8px 18px}
+.radio label{font-weight:400;display:flex;align-items:center;gap:6px;margin:0;min-height:44px}
+.radio input,.chk input{width:20px;min-height:20px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.chk label{font-weight:400}
+.err{color:#b3261e;font-size:14px;min-height:1em}
+.ok{display:none;background:var(--pitch);color:#fff;padding:22px;border-radius:6px;max-width:640px}
+.ok.on{display:block}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+footer a{color:inherit}footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:860px){.hgrid,.cols,.price{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet{transform:none}}
+@media(max-width:520px){.steps,.two{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row{grid-template-columns:6em minmax(0,1fr) 3em}}
+</style>
+</head>
+<body>
+<div class="draft" id="draft">Vorschau – das Formular ist noch nicht verbunden, Eingaben werden nicht gespeichert.</div>
+
+<header class="band hero">
+ <div class="wrap">
+  <nav><a class="logo" href="#top">Partner<b>Proof</b></a><a class="btn" href="#pilot">Pilotplatz anfragen</a></nav>
+  <div class="hgrid" id="top">
+   <div>
+    <h1>Ihre Sponsoren sehen jeden Monat schwarz auf weiß, was sie bekommen.</h1>
+    <p>PartnerProof liest die Kanäle Ihres Vereins aus, erkennt, wo jeder Partner erwähnt oder gezeigt wurde, und schickt Ihnen am Monatsende einen fertigen Partnerreport. Ohne Excel, ohne Screenshots sammeln.</p>
+    <p><a class="btn" href="#pilot">Für die Pilotphase eintragen</a></p>
+   </div>
+   <div class="sheet" aria-label="Beispielvorschau eines Partnerreports">
+    <div class="sh-top"><strong>Partnerreport · November</strong><span>FC Beispielstadt · Beispieldaten</span></div>
+    <div class="kpis">
+     <div class="kpi"><b>38</b><small>Beiträge</small></div>
+     <div class="kpi"><b>11.400</b><small>Interaktionen</small></div>
+     <div class="kpi"><b>+6 %</b><small>zum Vormonat</small></div>
+    </div>
+    <div class="row"><span>Autohaus Nord</span><div class="bar"><i style="width:92%"></i></div><em>24 ×</em></div>
+    <div class="row"><span>Stadtwerke</span><div class="bar"><i style="width:70%"></i></div><em>18 ×</em></div>
+    <div class="row"><span>Bäckerei Kern</span><div class="bar"><i style="width:46%"></i></div><em>12 ×</em></div>
+    <div class="row"><span>Physio Aktiv</span><div class="bar"><i style="width:30%"></i></div><em>8 ×</em></div>
+    <div class="row"><span>Getränke Huber</span><div class="bar"><i style="width:12%"></i></div><em>3 ×</em></div>
+    <p class="note">Sichtbarkeit je Partner: Logo im Bild, Markierung oder Nennung im Text.</p>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Warum Vereine das brauchen</h2>
+  <div class="cols">
+   <div><h3>Sponsoren fragen nach Gegenleistung</h3><p>Ohne Fernsehpräsenz müssen Vereine selbst belegen, was ein Engagement bringt. Wer das nicht kann, verliert Partner an größere Klubs.</p></div>
+   <div><h3>Das Ehrenamt hat keine Zeit</h3><p>Screenshots sammeln, Likes zählen, PDFs bauen: das macht heute oft ein Vorstand am Wochenende. Oder es passiert gar nicht.</p></div>
+   <div><h3>Profi-Tools sind zu groß</h3><p>Sponsoring-Analysen sind für Profiklubs gebaut und entsprechend bepreist. Für die Regionalliga gibt es kaum etwas dazwischen.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2>So funktioniert es</h2>
+  <ol class="steps">
+   <li><h3>Kanäle verbinden</h3><p>Instagram, Facebook und Website in wenigen Minuten freigeben.</p></li>
+   <li><h3>Partner hinterlegen</h3><p>Logos und Namen Ihrer Sponsoren einmal hochladen.</p></li>
+   <li><h3>Automatisch erkennen</h3><p>Jeder Beitrag wird auf Logos, Markierungen und Nennungen geprüft.</p></li>
+   <li><h3>Report versenden</h3><p>Am Monatsende ein PDF je Partner, auf Deutsch oder Polnisch.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Geplante Preise</h2>
+  <p>Monatlich kündbar. Die Preise stehen noch nicht fest, Ihre Rückmeldung entscheidet mit.</p>
+  <div class="price">
+   <div class="plan"><h3>Start</h3><b>49 €</b><small>pro Monat</small><ul class="c"><li>bis 10 Partner</li><li>Instagram und Facebook</li><li>ein Sammelreport</li></ul></div>
+   <div class="plan hl"><h3>Verein</h3><b>129 €</b><small>pro Monat</small><ul class="c"><li>bis 40 Partner</li><li>eigener Report je Partner</li><li>Ihr Vereinslogo im Report</li></ul></div>
+   <div class="plan"><h3>Plus</h3><b>ab 249 €</b><small>pro Monat</small><ul class="c"><li>unbegrenzte Partner</li><li>mehrere Abteilungen</li><li>Live-Stream-Auswertung</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="pilot">
+ <div class="wrap">
+  <h2>Pilotphase: 10 Vereine, drei Monate kostenlos</h2>
+  <p>Wir suchen Vereine aus Regionalliga, Oberliga, Eishockey, Handball und Basketball, die PartnerProof mit uns testen. Im Gegenzug wünschen wir uns ehrliches Feedback und ein kurzes Gespräch.</p>
+  <div id="tally" hidden></div>
+  <form id="f" novalidate>
+   <div class="two">
+    <div><label for="verein">Verein *</label><input id="verein" name="verein" autocomplete="organization" required></div>
+    <div><label for="liga">Sportart und Liga *</label><input id="liga" name="liga" placeholder="z. B. Fußball, Bayernliga" required></div>
+   </div>
+   <div class="two">
+    <div><label for="name">Ihr Name *</label><input id="name" name="name" autocomplete="name" required></div>
+    <div><label for="rolle">Funktion im Verein</label><select id="rolle" name="rolle"><option value="">Bitte wählen</option><option>Vorstand</option><option>Marketing / Sponsoring</option><option>Medien / Social Media</option><option>Geschäftsstelle</option><option>Sonstiges</option></select></div>
+   </div>
+   <div class="two">
+    <div><label for="mail">E-Mail *</label><input id="mail" name="mail" type="email" autocomplete="email" required></div>
+    <div><label for="anz">Anzahl Sponsoren</label><select id="anz" name="anz"><option value="">Bitte wählen</option><option>unter 10</option><option>10–30</option><option>31–60</option><option>über 60</option></select></div>
+   </div>
+   <div><label for="heute">Wie berichten Sie Ihren Sponsoren heute?</label><textarea id="heute" name="heute" rows="3" placeholder="z. B. gar nicht, Excel am Saisonende, persönliches Gespräch"></textarea></div>
+   <fieldset><legend>Was wäre Ihnen so ein Report im Monat wert?</legend>
+    <div class="radio">
+     <label><input type="radio" name="wert" value="0"> nichts</label>
+     <label><input type="radio" name="wert" value="bis49"> bis 49 €</label>
+     <label><input type="radio" name="wert" value="50-99"> 50–99 €</label>
+     <label><input type="radio" name="wert" value="100plus"> 100 € und mehr</label>
+    </div>
+   </fieldset>
+   <div class="chk"><input type="checkbox" id="dsgvo" required><label for="dsgvo">Ich bin einverstanden, dass PartnerProof meine Angaben speichert, um mich zur Pilotphase zu kontaktieren. Widerruf jederzeit per E-Mail. Details in der <a href="datenschutz.html">Datenschutzerklärung</a>. *</label></div>
+   <div class="err" id="err" role="alert"></div>
+   <div><button class="btn" type="submit">Pilotplatz anfragen</button></div>
+  </form>
+  <div class="ok" id="ok" role="status"><h3>Danke!</h3><p>Dies ist die Vorschau: Es wurde nichts gesendet oder gespeichert.</p></div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap"><span>PartnerProof · ein Projekt in Gründung</span><span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span></div></footer>
+
+<script>
+{
+ /* Tally-Formular-ID eintragen (z. B. "mBxYz1"), dann ersetzt es die Vorschau-Form */
+ const TALLY_ID='';
+ if(TALLY_ID){
+  const t=document.getElementById('tally');t.hidden=false;
+  const fr=document.createElement('iframe');fr.src='https://tally.so/embed/'+TALLY_ID+'?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1';
+  fr.title='Pilotplatz anfragen';fr.loading='lazy';fr.style.cssText='width:100%;max-width:640px;height:1100px;border:0';fr.setAttribute('data-tally-src',fr.src);t.appendChild(fr);
+  const sc=document.createElement('script');sc.src='https://tally.so/widgets/embed.js';sc.onload=()=>{try{window.Tally&&Tally.loadEmbeds()}catch(e){}};document.body.appendChild(sc);
+  document.getElementById('f').remove();document.getElementById('draft').remove();
+ }
+ const f=document.getElementById('f'),err=document.getElementById('err'),ok=document.getElementById('ok');
+ if(f)f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const miss=[...f.querySelectorAll('[required]')].filter(el=>el.type==='checkbox'?!el.checked:!el.value.trim());
+  const mail=document.getElementById('mail');
+  if(miss.length){err.textContent='Bitte füllen Sie alle Pflichtfelder (*) aus und bestätigen Sie die Einwilligung.';miss[0].focus();return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail.value)){err.textContent='Bitte prüfen Sie die E-Mail-Adresse.';mail.focus();return}
+  err.textContent='';f.style.display='none';ok.classList.add('on');ok.scrollIntoView({behavior:'smooth',block:'center'});
+ });
+}
+</script>
+</body>
+</html>
