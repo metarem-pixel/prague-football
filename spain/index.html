@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Футбольные сборы в Испании · WayIn Football</title>
+<meta name="description" content="Неделя в испанской футбольной академии в конце января 2027. Тесты, матч, оценка тренеров.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0F1B2D;--bg:#F6F1E7;--card:#fff;--red:#C8102E;--yel:#F2B705;--muted:#66625B;--line:#E2DCCF;--green:#1C8C57}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:17px}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:14px}
+.lead{font-size:19px;color:#3A3732;max-width:720px}
+.kick{font:700 13px Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+section{padding:72px 0}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:16px 26px;border-radius:12px;border:0;font-size:17px;cursor:pointer}
+.btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}
+.card{background:var(--card);border-radius:20px;padding:26px 28px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+/* top */
+.top{background:var(--ink);color:#fff}
+.top nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font:800 22px Montserrat;letter-spacing:-.03em}.logo b{color:var(--yel)}
+.top nav a.small{font-size:15px;text-decoration:none;opacity:.85}
+.hero{padding:56px 0 76px}
+.hero h1{font-size:clamp(34px,6vw,62px);max-width:860px}
+.hero .lead{color:#D9D5CC;margin:22px 0 30px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+.facts span{background:rgba(255,255,255,.1);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:600}
+.facts span.hl{background:var(--yel);color:var(--ink)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+/* truths */
+.truth h3{font-size:21px;margin-bottom:8px}
+.truth .n{font:800 15px Montserrat;color:var(--red);margin-bottom:10px}
+/* includes */
+ul.ticks{list-style:none}
+ul.ticks li{padding:11px 0 11px 34px;position:relative;border-bottom:1px solid var(--line)}
+ul.ticks li:last-child{border-bottom:0}
+ul.ticks li:before{content:"";position:absolute;left:0;top:15px;width:20px;height:20px;border-radius:50%;background:var(--green)}
+ul.ticks li:after{content:"";position:absolute;left:6px;top:19px;width:6px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.pack{background:var(--ink);color:#fff}
+.pack .tag{display:inline-block;background:var(--yel);color:var(--ink);font:800 13px Inter;letter-spacing:.08em;padding:6px 12px;border-radius:8px;margin-bottom:14px}
+.pack ul.ticks li{border-color:rgba(255,255,255,.15)}
+/* honest */
+.honest{border-left:8px solid var(--red)}
+.honest h3{font-size:24px;margin-bottom:10px}
+/* formats & prices */
+.fmt h3{font-size:22px;margin-bottom:8px}
+.fmt .who{color:var(--muted);font-size:15px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line)}
+th{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+td.p{font:800 22px Montserrat;white-space:nowrap}
+.note{font-size:15px;color:var(--muted);margin-top:14px}
+/* steps */
+.step .n{width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;font:800 20px Montserrat;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.step h3{font-size:19px;margin-bottom:6px}
+/* faq */
+details{background:#fff;border-radius:16px;padding:18px 22px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer;list-style:none;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";float:right;font-weight:800;color:var(--red)}
+details[open] summary:after{content:"–"}
+details p{margin-top:10px;color:#3A3732}
+/* form */
+.formbox{background:var(--ink);color:#fff;border-radius:24px;padding:36px}
+.formbox h2{color:#fff}
+form{display:grid;gap:14px;margin-top:24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#D9D5CC}
+input,select,textarea{font:inherit;padding:13px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff}
+select option{color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+.full{grid-column:1/-1}
+.consent{flex-direction:row;align-items:flex-start;gap:10px;font-weight:500}
+.consent input{margin-top:4px}
+footer{padding:40px 0 60px;color:var(--muted);font-size:15px}
+footer b{color:var(--ink)}
+@media(max-width:600px){section{padding:54px 0}.formbox{padding:24px}}
+</style>
+<style>
+.navr{display:flex;align-items:center;gap:18px}
+.lang{display:flex;gap:4px;background:rgba(255,255,255,.1);border-radius:10px;padding:4px}
+.lang button{font:700 14px Inter,sans-serif;color:#fff;background:none;border:0;border-radius:7px;padding:8px 12px;cursor:pointer;min-height:36px}
+.lang button.on{background:var(--yel);color:var(--ink)}
+@media(max-width:600px){.top nav a.small{display:none}}
+[data-v]{display:none}[data-v].on{display:block}
+</style>
+</head>
+<body>
+<div data-v="ru" class="on">
+<header class="top">
+ <div class="wrap">
+  <nav><div class="logo">WayIn<b>Football</b></div><div class="navr"><div class="lang"><button data-l="ru">RU</button><button data-l="uk">UA</button></div><a class="small" href="#apply">Подать заявку</a></div></nav>
+  <div class="hero">
+   <div class="kick" style="color:var(--yel)">Футбольные сборы · Испания</div>
+   <h1>Неделя в испанской академии. Честная проверка уровня вашего ребёнка</h1>
+   <div class="facts" style="margin-top:28px">
+    <span class="hl">Конец января 2027</span>
+    <span>Ориуэла-Коста, Аликанте</span>
+    <span>CF Racing Playas Orihuela</span>
+   </div>
+   <a class="btn" href="#apply">Оставить заявку</a>
+  </div>
+ </div>
+</header>
+
+<section>
+ <div class="wrap">
+  <div class="card">
+   <ul class="ticks">
+    <li>Две тренировки в день с испанскими тренерами</li>
+    <li>Тестирование и товарищеский матч с академией региона</li>
+    <li>Проживание у моря и трёхразовое питание</li>
+    <li>Сертификат испанского клуба</li>
+   </ul>
+   <table style="margin-top:18px">
+    <tr><td>7 дней, хостел с бассейном</td><td class="p">€650</td></tr>
+    <tr><td>7 дней, отель 4*, первая линия</td><td class="p">€950</td></tr>
+   </table>
+   <p class="note">Перелёт и медицинская страховка оплачиваются отдельно. Можно приехать командой от 15 игроков со своим тренером или отдельно, в группе WayIn с куратором.</p>
+   <p class="note" style="color:var(--ink);font-weight:600">Контракт в испанском клубе мы не обещаем: правила ФИФА почти не разрешают международный переход до 18 лет. Мы честно покажем уровень ребёнка и что делать дальше.</p>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:0" id="apply">
+ <div class="wrap">
+  <div class="formbox">
+   <div class="kick" style="color:var(--yel)">Запись на сборы</div>
+   <h2>Оставьте заявку</h2>
+   <p style="color:#D9D5CC;max-width:680px">Мы свяжемся с вами в течение двух дней и ответим на все вопросы.</p>
+   <form action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="a9f7d120-88cf-4c03-8c50-bbd885627246">
+    <input type="hidden" name="subject" value="WayIn: заявка на сборы в Испании (RU)">
+    <input type="hidden" name="from_name" value="Сайт WayIn · Испания">
+    <label>Ваше имя<input name="parent" required></label>
+    <label>Телефон или Telegram<input name="contact" required></label>
+    <label>Год рождения игрока<input name="birth_year" inputmode="numeric" required></label>
+    <label class="full consent"><input type="checkbox" required> Согласен на обработку данных для связи по поводу сборов</label>
+    <div class="full"><button class="btn" type="submit">Отправить</button></div>
+   </form>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <p><b>WayIn Football</b> · Руслан Вааль · <a href="tel:+447479544351">+44 7479 544351</a> · <a href="mailto:welcome@wayin.football">welcome@wayin.football</a></p>
+ </div>
+</footer>
+</div>
+<div data-v="uk">
+<header class="top">
+ <div class="wrap">
+  <nav><div class="logo">WayIn<b>Football</b></div><div class="navr"><div class="lang"><button data-l="ru">RU</button><button data-l="uk">UA</button></div><a class="small" href="#apply-uk">Подати заявку</a></div></nav>
+  <div class="hero">
+   <div class="kick" style="color:var(--yel)">Футбольні збори · Іспанія</div>
+   <h1>Тиждень в іспанській академії. Чесна перевірка рівня вашої дитини</h1>
+   <div class="facts" style="margin-top:28px">
+    <span class="hl">Кінець січня 2027</span>
+    <span>Оріуела-Коста, Аліканте</span>
+    <span>CF Racing Playas Orihuela</span>
+   </div>
+   <a class="btn" href="#apply-uk">Залишити заявку</a>
+  </div>
+ </div>
+</header>
+
+<section>
+ <div class="wrap">
+  <div class="card">
+   <ul class="ticks">
+    <li>Два тренування на день з іспанськими тренерами</li>
+    <li>Тестування і товариський матч з академією регіону</li>
+    <li>Проживання біля моря і триразове харчування</li>
+    <li>Сертифікат іспанського клубу</li>
+   </ul>
+   <table style="margin-top:18px">
+    <tr><td>7 днів, хостел з басейном</td><td class="p">€650</td></tr>
+    <tr><td>7 днів, готель 4*, перша лінія</td><td class="p">€950</td></tr>
+   </table>
+   <p class="note">Переліт і медична страховка оплачуються окремо. Можна приїхати командою від 15 гравців зі своїм тренером або окремо, у групі WayIn з куратором.</p>
+   <p class="note" style="color:var(--ink);font-weight:600">Контракт в іспанському клубі ми не обіцяємо: правила ФІФА майже не дозволяють міжнародний перехід до 18 років. Ми чесно покажемо рівень дитини і що робити далі.</p>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:0" id="apply-uk">
+ <div class="wrap">
+  <div class="formbox">
+   <div class="kick" style="color:var(--yel)">Запис на збори</div>
+   <h2>Залиште заявку</h2>
+   <p style="color:#D9D5CC;max-width:680px">Ми зв'яжемося з вами протягом двох днів і відповімо на всі питання.</p>
+   <!-- ВАЖЛИВО: той самий обробник форми. -->
+   <form action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="a9f7d120-88cf-4c03-8c50-bbd885627246">
+    <input type="hidden" name="subject" value="WayIn: заявка на збори в Іспанії (UA)">
+    <input type="hidden" name="from_name" value="Сайт WayIn · Іспанія">
+    <label>Ваше ім'я<input name="parent" required></label>
+    <label>Телефон або Telegram<input name="contact" required></label>
+    <label>Рік народження гравця<input name="birth_year" inputmode="numeric" required></label>
+    <label class="full consent"><input type="checkbox" required> Погоджуюся на обробку даних для зв'язку щодо зборів</label>
+    <div class="full"><button class="btn" type="submit">Надіслати</button></div>
+   </form>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <p><b>WayIn Football</b> · Руслан Вааль · <a href="tel:+447479544351">+44 7479 544351</a> · <a href="mailto:welcome@wayin.football">welcome@wayin.football</a></p>
+ </div>
+</footer>
+</div>
+<script>{
+const set=l=>{document.documentElement.lang=l;document.querySelectorAll('[data-v]').forEach(e=>e.classList.toggle('on',e.dataset.v===l));document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));try{localStorage.setItem('wl',l)}catch(e){}};
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.l)));
+let l='ru';try{l=localStorage.getItem('wl')||((navigator.language||'').startsWith('uk')?'uk':'ru')}catch(e){}
+set(l)}</script>
+</body>
+</html>
