@@ -96,6 +96,16 @@ footer b{color:var(--ink)}
 .alt summary{color:#fff;font-weight:600;cursor:pointer}
 .alt form{margin-top:16px}
 .formbox ul.ticks li{border-color:rgba(255,255,255,.15)}
+.dur{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px;position:relative}
+.dur:before{content:"";position:absolute;left:8px;right:8px;top:9px;height:3px;background:linear-gradient(90deg,var(--yel),var(--red))}
+.st{position:relative;padding-top:34px}
+.st i{position:absolute;top:0;left:0;width:21px;height:21px;border-radius:50%;background:var(--ink);border:4px solid var(--yel)}
+.st:last-child i{border-color:var(--red)}
+.st .t{font:800 28px Montserrat,Inter,sans-serif;letter-spacing:-.02em}
+.st h3{font-size:17px;margin:6px 0 4px}
+.st p{font-size:15px;color:#3A3732;line-height:1.45}
+.st .pr{font-weight:700;margin-top:8px;color:var(--red)}
+@media(max-width:720px){.dur{grid-template-columns:1fr;gap:20px}.dur:before{left:9px;right:auto;top:8px;bottom:8px;width:3px;height:auto;background:linear-gradient(180deg,var(--yel),var(--red))}.st{padding:0 0 0 40px}}
 [data-v]{display:none}[data-v].on{display:block}
 </style>
 </head>
@@ -107,10 +117,10 @@ footer b{color:var(--ink)}
   <div class="hero">
    <div class="kick" style="color:var(--yel)">Футбольные сборы · Испания</div>
    <h1>Ваш ребёнок лучший в команде? Проверим в Испании</h1>
-   <p class="lead">Неделя или до трёх месяцев в испанской академии. Две тренировки в день, тесты и матчи. Вы узнаете настоящий уровень игрока, а не комплименты из родной секции.</p>
+   <p class="lead">От недели до года в испанской академии. Две тренировки в день, тесты и матчи. Вы узнаете настоящий уровень игрока, а не комплименты из родной секции.</p>
    <div class="facts" style="margin-top:28px">
     <span class="hl">Февраль 2027</span>
-    <span>Неделя или до 90 дней</span>
+    <span>От недели до года</span>
     <span>Ориуэла-Коста, Аликанте</span>
     <span>CF Racing Playas Orihuela</span>
    </div>
@@ -132,7 +142,10 @@ footer b{color:var(--ink)}
 
 <section style="padding-top:0">
  <div class="wrap">
-  <div class="kick">Два формата</div>
+  <div class="kick">Выберите срок</div>
+  <h2>От недели до года</h2>
+  <div class="dur"><div class="st"><i></i><div class="t">1 неделя</div><h3>Проверка уровня</h3><p>Тесты, матч и честная оценка тренеров</p><div class="pr">от €650</div></div><div class="st"><i></i><div class="t">1 месяц</div><h3>Втянуться в ритм</h3><p>Две тренировки в день, первые цифры роста</p><div class="pr">€1000</div></div><div class="st"><i></i><div class="t">3 месяца</div><h3>Полный цикл</h3><p>Скорость, физика и техника на новом уровне</p><div class="pr">€1000 в месяц</div></div><div class="st"><i></i><div class="t">До года</div><h3>Сезон в Испании</h3><p>Жизнь и тренировки в ритме испанской академии</p><div class="pr">€1000 в месяц</div></div></div>
+  <div class="kick" style="margin-top:34px">Что входит</div>
   <div class="grid g2">
   <div class="card">
    <h3 style="font-size:24px;margin-bottom:6px">Неделя, которая расставит всё по местам</h3>
@@ -149,7 +162,7 @@ footer b{color:var(--ink)}
    <p class="note">Перелёт и медицинская страховка не входят в стоимость. Можно приехать командой от 15 игроков со своим тренером или поодиночке, в группу WayIn с куратором.</p>
   </div>
   <div class="card pack">
-   <h3 style="font-size:24px;margin-bottom:6px;color:#fff">До трёх месяцев в испанской академии</h3>
+   <h3 style="font-size:24px;margin-bottom:6px;color:#fff">От месяца до года в испанской академии</h3>
    <p style="color:#D9D5CC;margin-bottom:10px">Для тех, кто готов работать всерьёз</p>
    <div style="font:800 40px Montserrat,Inter,sans-serif;color:var(--yel);margin:6px 0 8px">€1000 <span style="font:600 18px Inter">в месяц</span></div>
    <ul class="ticks">
@@ -181,7 +194,7 @@ footer b{color:var(--ink)}
     <label>Ваше имя<input name="parent" required></label>
     <label>Телефон или Telegram<input name="contact" required></label>
     <label>Год рождения игрока<input name="birth_year" inputmode="numeric" required></label>
-    <label>Программа<select name="program"><option>Сборы на неделю</option><option>Длительная программа (от месяца)</option></select></label>
+    <label>Программа<select name="program"><option>Неделя</option><option>Месяц</option><option>Три месяца</option><option>Полгода и дольше</option></select></label>
     <label class="full consent"><input type="checkbox" required> Согласен на обработку данных для связи со мной</label>
     <div class="full"><button class="btn" type="submit">Отправить</button></div>
    </form>
@@ -203,10 +216,10 @@ footer b{color:var(--ink)}
   <div class="hero">
    <div class="kick" style="color:var(--yel)">Футбольні збори · Іспанія</div>
    <h1>Ваша дитина найкраща в команді? Перевіримо в Іспанії</h1>
-   <p class="lead">Тиждень або до трьох місяців в іспанській академії. Два тренування на день, тести й матчі. Ви дізнаєтеся справжній рівень гравця, а не компліменти з рідної секції.</p>
+   <p class="lead">Від тижня до року в іспанській академії. Два тренування на день, тести й матчі. Ви дізнаєтеся справжній рівень гравця, а не компліменти з рідної секції.</p>
    <div class="facts" style="margin-top:28px">
     <span class="hl">Лютий 2027</span>
-    <span>Тиждень або до 90 днів</span>
+    <span>Від тижня до року</span>
     <span>Оріуела-Коста, Аліканте</span>
     <span>CF Racing Playas Orihuela</span>
    </div>
@@ -228,7 +241,10 @@ footer b{color:var(--ink)}
 
 <section style="padding-top:0">
  <div class="wrap">
-  <div class="kick">Два формати</div>
+  <div class="kick">Оберіть термін</div>
+  <h2>Від тижня до року</h2>
+  <div class="dur"><div class="st"><i></i><div class="t">1 тиждень</div><h3>Перевірка рівня</h3><p>Тести, матч і чесна оцінка тренерів</p><div class="pr">від €650</div></div><div class="st"><i></i><div class="t">1 місяць</div><h3>Увійти в ритм</h3><p>Два тренування на день, перші цифри росту</p><div class="pr">€1000</div></div><div class="st"><i></i><div class="t">3 місяці</div><h3>Повний цикл</h3><p>Швидкість, фізика й техніка на новому рівні</p><div class="pr">€1000 на місяць</div></div><div class="st"><i></i><div class="t">До року</div><h3>Сезон в Іспанії</h3><p>Життя і тренування в ритмі іспанської академії</p><div class="pr">€1000 на місяць</div></div></div>
+  <div class="kick" style="margin-top:34px">Що входить</div>
   <div class="grid g2">
   <div class="card">
    <h3 style="font-size:24px;margin-bottom:6px">Тиждень, який розставить усе на свої місця</h3>
@@ -245,7 +261,7 @@ footer b{color:var(--ink)}
    <p class="note">Переліт і медична страховка не входять у вартість. Можна приїхати командою від 15 гравців зі своїм тренером або самостійно, у групу WayIn з куратором.</p>
   </div>
   <div class="card pack">
-   <h3 style="font-size:24px;margin-bottom:6px;color:#fff">До трьох місяців в іспанській академії</h3>
+   <h3 style="font-size:24px;margin-bottom:6px;color:#fff">Від місяця до року в іспанській академії</h3>
    <p style="color:#D9D5CC;margin-bottom:10px">Для тих, хто готовий працювати всерйоз</p>
    <div style="font:800 40px Montserrat,Inter,sans-serif;color:var(--yel);margin:6px 0 8px">€1000 <span style="font:600 18px Inter">на місяць</span></div>
    <ul class="ticks">
@@ -277,7 +293,7 @@ footer b{color:var(--ink)}
     <label>Ваше ім'я<input name="parent" required></label>
     <label>Телефон або Telegram<input name="contact" required></label>
     <label>Рік народження гравця<input name="birth_year" inputmode="numeric" required></label>
-    <label>Програма<select name="program"><option>Збори на тиждень</option><option>Тривала програма (від місяця)</option></select></label>
+    <label>Програма<select name="program"><option>Тиждень</option><option>Місяць</option><option>Три місяці</option><option>Пів року і довше</option></select></label>
     <label class="full consent"><input type="checkbox" required> Погоджуюся на обробку даних для зв'язку зі мною</label>
     <div class="full"><button class="btn" type="submit">Надіслати</button></div>
    </form>
